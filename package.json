@@ -1,0 +1,32 @@
+{
+  "name": "resipetura",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RomIvaNeirity/resipetura.git"
+  },
+  "keywords": [],
+  "author": "ROMAN IVASHCHENKO <NEIRITY@GMAIL.COM>",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/RomIvaNeirity/resipetura/issues"
+  },
+  "homepage": "https://github.com/RomIvaNeirity/resipetura#readme",
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "eslint": "^9.39.2",
+    "globals": "^16.5.0",
+    "nodemon": "^3.1.11"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
