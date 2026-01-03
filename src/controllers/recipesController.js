@@ -5,9 +5,50 @@ import createHttpError from 'http-errors';
 
 // Отримати список усіх рецептів
 export const getRecipes = async (req, res) => {
-  const recipes = await Recipe.find();
-  console.log(recipes);
-  res.status(200).json(recipes);
+  // Отримуємо пара метри пагінації
+  const {
+    page = 1,
+    perPage = 10,
+    cuisine,
+    rating,
+    // Отримуємо значення параметрів сортування
+    // дефолтне сортування по _id
+    sortBy = '_id',
+    sortOrder = 'asc',
+  } = req.query;
+
+  const skip = (page - 1) * perPage;
+
+  // Створюємо базовий запит до колекції
+  const recipesQuery = Recipe.find();
+
+  // Будуємо фільтр
+  if (cuisine) {
+    recipesQuery.where('cuisine').equals(cuisine);
+  }
+  if (rating) {
+    recipesQuery.where('rating').gte(rating);
+  }
+
+  // Виконуємо одразу два запити паралельно
+  const [totalItems, recipes] = await Promise.all([
+    recipesQuery.clone().countDocuments(),
+    recipesQuery
+      .skip(skip)
+      .limit(perPage)
+      .sort({ [sortBy]: sortOrder }),
+  ]);
+
+  // Обчислюємо загальну кількість «сторінок»
+  const totalPages = Math.ceil(totalItems / perPage);
+
+  res.status(200).json({
+    page,
+    perPage,
+    totalItems,
+    totalPages,
+    recipes,
+  });
 };
 
 // Отримати одного рецепт за id

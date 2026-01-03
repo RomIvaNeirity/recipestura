@@ -97,4 +97,14 @@ const recipeSchema = new Schema(
   },
 );
 
+// Додаємо текстовий індекс: кажемо MongoDB,
+// що по полю name можна робити $text
+recipeSchema.index(
+  { name: 'text' },
+  {
+    name: 'RecipeTextIndex',
+    weights: { name: 10 },
+    default_language: 'english',
+  },
+);
 export const Recipe = model('Recipe', recipeSchema);
